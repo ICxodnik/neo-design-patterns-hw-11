@@ -1,5 +1,6 @@
 import { AccessLogRecord } from "../../models/DataRecord";
 import * as fs from "fs/promises";
+import { OUTPUT_DIRECTORY } from '../../const';
 
 export class AccessLogWriter {
   private records: AccessLogRecord[] = [];
@@ -7,9 +8,6 @@ export class AccessLogWriter {
     this.records.push(record);
   }
   async finalize() {
-    await fs.writeFile(
-      "src/output/access_logs.json",
-      JSON.stringify(this.records, null, 2)
-    );
+    await fs.writeFile(`${OUTPUT_DIRECTORY}/access_logs.json`, JSON.stringify(this.records, null, 2));
   }
 }

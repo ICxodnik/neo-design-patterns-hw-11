@@ -3,10 +3,14 @@ import { AccessLogWriter } from "./writers/AccessLogWriter";
 import { TransactionWriter } from "./writers/TransactionWriter";
 import { ErrorLogWriter } from "./writers/ErrorLogWriter";
 import { RejectedWriter } from "./writers/RejectedWriter";
+import { OUTPUT_DIRECTORY } from '../const';
 
 export class ProcessingMediator {
   private writerMap: Record<string, any>;
   private rejectedWriter: RejectedWriter;
+  private successCount = 0;
+  private rejectedCount = 0;
+
   constructor(
     accessLogWriter: AccessLogWriter,
     transactionWriter: TransactionWriter,
@@ -22,14 +26,25 @@ export class ProcessingMediator {
   }
 
   onSuccess(record: DataRecord) {
-    // TODO
+    this.successCount++;
+    this.writerMap[record.type].write(record);
   }
 
   onRejected(original: DataRecord, error: string) {
-    // TODO
+    this.rejectedCount++;
+    this.rejectedWriter.write(original, error);
   }
 
   async finalize() {
-    // TODO
+    await Promise.all([
+      this.writerMap.access_log.finalize(),
+      this.writerMap.transaction.finalize(),
+      this.writerMap.system_error.finalize(),
+      this.rejectedWriter.finalize(),
+    ]);
+
+    console.log(`[INFO] Успішно оброблено: ${this.successCount}`);
+    console.log(`[WARN] Відхилено з помилками: ${this.rejectedCount}`);
+    console.log(`[INFO] Звіт збережено у директорії ${OUTPUT_DIRECTORY}`);
   }
 }

@@ -1,12 +1,13 @@
 import { TransactionRecord } from "../../models/DataRecord";
 import * as fs from "fs/promises";
+import { OUTPUT_DIRECTORY } from '../../const';
 
 export class TransactionWriter {
-  private lines: string[] = ["timestamp,amount,currency"];
+  private lines: string[] = ['timestamp,amount,currency'];
   write(record: TransactionRecord) {
-    // TODO
+    this.lines.push(`${record.timestamp},${record.amount},${record.currency}`);
   }
   async finalize() {
-    // TODO
+    await fs.writeFile(`${OUTPUT_DIRECTORY}/transactions.csv`, this.lines.join('\n'));
   }
 }
