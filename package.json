@@ -1,0 +1,19 @@
+{
+  "name": "hw11-patterns",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "private": true,
+  "main": "dist/main.js",
+  "author": "Nataliia Khodorova <icxodnik@gmail.com>",
+  "scripts": {
+    "start": "ts-node src/main.ts",
+    "build": "tsc",
+    "format": "prettier --config .prettierrc.json 'src/**/*.ts' --write"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "ts-node": "^10.9.2",
+    "@types/node": "^22.15.17",
+    "prettier": "^3.6.2"
+  }
+}
